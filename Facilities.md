@@ -86,7 +86,7 @@ int main() {
 ```cpp
 #include <VMUtils/timer.hpp>
 
-Timer t;
+vm::Timer t;
 t.start();
 t.stop();
 std::cout << t.duration().ms() << std::endl;   // xx.xxx(ms)
@@ -95,7 +95,7 @@ std::cout << t.duration().ms() << std::endl;   // xx.xxx(ms)
 ```cpp
 #include <VMUtils/timer.hpp>
 
-Timer t;
+vm::Timer t;
 t.start();
 std::cout << t.elapsed().us() << std::endl;    // xx.xxx(us)
 std::cout << t.elapsed().us() << std::endl;    // xx.xxx(us)
@@ -105,7 +105,7 @@ std::cout << t.elapsed().us() << std::endl;    // xx.xxx(us)
 #include <VMUtils/timer.hpp>
 
 {
-  Timer::Scoped _([&](auto dt) {
+  vm::Timer::Scoped _([&](auto dt) {
     std::cout << dt.s() << std::endl;     // xx.xxx(s)
   });
   // some heavy work

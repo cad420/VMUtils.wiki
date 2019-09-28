@@ -81,3 +81,27 @@ int main() {
 }
 ```
 
+## Timer
+
+```cpp
+Timer t;
+t.start();
+t.stop();
+std::cout << t.duration().ms() << std::endl;   // xx.xxx(ms)
+```
+
+```cpp
+Timer t;
+t.start();
+std::cout << t.elapsed().us() << std::endl;    // xx.xxx(us)
+std::cout << t.elapsed().us() << std::endl;    // xx.xxx(us)
+```
+
+```cpp
+{
+  Timer::Scoped _([&](auto dt) {
+    std::cout << dt.s() << std::endl;     // xx.xxx(s)
+  });
+  // some heavy work
+}
+```

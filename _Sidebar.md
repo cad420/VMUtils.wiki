@@ -1,5 +1,5 @@
 ## Getting Started
-* [Getting Started with VMUtils](https://github.com/cad420/VMUtils/wiki/Getting-Started)
+* [Getting Started with VMUtils](https://github.com/cad420/VMUtils/wiki/Home)
 * [Facilities](https://github.com/cad420/VMUtils/wiki/Facilities)
   * [Modules](https://github.com/cad420/VMUtils/wiki/Facilities#Modules)
   * [Concepts](https://github.com/cad420/VMUtils/wiki/Facilities#Concepts)

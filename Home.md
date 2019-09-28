@@ -14,3 +14,5 @@ execute_process(
 ```
 
 然后别的自己弄一弄就好了。
+
+See [Facilities](https://github.com/cad420/VMUtils/wiki/Facilities) for usage.

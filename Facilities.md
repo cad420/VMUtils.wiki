@@ -47,8 +47,8 @@ Use Python/Rust's string format method:
 ```cpp
 #include <VMUtils/fmt.hpp>
 
-string file_name = "...";
-auto str = vm::fmt("Error: {} not found.", file_name);
+string file_name = "a.jpg";
+auto str = vm::fmt("Error: {} not found.", file_name);   // "Error: a.jpg not found."
 ```
 
 ## Log

@@ -15,10 +15,69 @@ VM_EXPORT {
 }
 VM_END_MODULE()
 
+using namespace my_module;
+MyStruct a;       // Ok, exported symbol `MyStruct`
+MyStructImpl b;   // Err, internal symbol `MyStructImpl`
+```
+
+## Concepts
+
+* NoCopy: This class can't be copied.
+* NoMove: This class can't be moved.
+* NoHeap: This class can't be 'new'ed.
+* Dynamic: Declare virtual dtor.
+
+```cpp
+#include <VMUtils/concepts.hpp>
+
+using namespace vm;
+
+struct A: NoCopy, NoMove, NoHeap, Dynamic
+{};
+```
+
+## Traits
+
+...
+
+## Fmt
+
+Use Python/Rust's string format method:
+
+```cpp
+#include <VMUtils/fmt.hpp>
+
+string file_name = "...";
+auto str = vm::fmt("Error: {} not found.", file_name);
+```
+
+## Log
+
+...
+
+## Bomb
+
+Trigger a cleanup function in Bomb's dtor, similar with Golang's `defer` keyword.
+
+```cpp
+#include <VMUtils/bomb.hpp>
+
+void dont_know_throw_or_not() {
+  if (rand() & 1) { throw "fuck, I threw..."; }
+}
+
+void f() {
+  vm::Bomb _([&]{
+    // some MUST-DO cleanups for f()
+  });
+  dont_know_throw_or_not();
+}
+
 int main() {
-  using namespace my_module;
-  MyStruct a;       // Ok, exported symbol `MyStruct`
-  MyStructImpl b;   // Err, internal symbol `MyStructImpl`
+  try {
+    f();
+  } catch (...) {
+  }
 }
 ```
 

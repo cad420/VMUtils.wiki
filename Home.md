@@ -1,18 +1,27 @@
 Welcome to the VMUtils wiki!
 
-```bash
-git submodule add https://github.com/cad420/VMUtils.git external/VMUtils
-```
+Module installation:
 
 ```cmake
-find_package(Git QUIET)                                                                                                                                                                       
-execute_process(                                                                                                                                                                              
-  COMMAND ${GIT_EXECUTABLE} submodule update --init --recursive                                                                                                                               
-  WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}                                                                                                                                               
-  RESULT_VARIABLE GIT_SUBMOD_RESULT                                                                                                                                                           
-) 
+# install build scripts
+find_package(Git)
+execute_process(COMMAND ${GIT_EXECUTABLE} submodule update --init --recursive)
+# install external modules
+include(scripts/external.cmake)
+vm_external_module(
+  GIT_REPOSITORY https://github.com/cad420/VMUtils
+  GIT_TAG        master
+)
 ```
 
-然后别的自己弄一弄就好了。
+Add target dependency
+
+```cmake
+add_executable(my_executable)
+vm_target_dependency(my_executable VMUtils PRIVATE)
+
+add_library(my_library)
+vm_target_dependency(my_library VMUtils PUBLIC)
+```
 
 See [Facilities](https://github.com/cad420/VMUtils/wiki/Facilities) for usage.

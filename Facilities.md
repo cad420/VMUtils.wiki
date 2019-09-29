@@ -120,6 +120,8 @@ std::cout << t.elapsed().us() << std::endl;    // xx.xxx(us)
 #include <VMUtils/ieverything.hpp> // IEverything
 #include <VMUtils/vmnew.hpp> // VM_NEW
 
+
+// Define your own allocator
 struct MyAllocator:vm::IAllocator
 {
 	void * Alloc(size_t size) override
@@ -134,17 +136,18 @@ struct MyAllocator:vm::IAllocator
 	}
 };
 
-
+// Define a interface based IEverything
 struct A:vm::IEverything
 {
 	virtual void Foo() = 0;
 };
 
+// Actual implementation
 class AImpl:public vm::EverythingBase<A>
 {
 	int a = 0;
 public:
-	AImpl(vm::IRefCnt * cnt,int a):vm::EverythingBase<A>(cnt),a(a)
+	AImpl(vm::IRefCnt * cnt,int a):vm::EverythingBase<A>(cnt),a(a)  // The first parameter of the ctor must be IRefCnt*
 	{
 		
 	}
@@ -156,13 +159,18 @@ public:
 
 int main()
 {
-	auto p = VM_NEW<AImpl>(1);
-	vm::Ref<A> a = VM_NEW<AImpl>(1);
-	vm::Ref<A> b(a);
-	vm::Ref<A> c(a.Get());
+        
+        // Intrusive smart pointer allow you to pass the raw pointer between function calls and construct multi Ref<T> by 
+        // only one raw pointer without 
+        // momery problem. If you want to hold the pointer at any time, just make a Ref<T> to add the reference count.
+        
+	vm::Ref<A> a = p;
+	vm::Ref<A> b(p);
+	vm::Ref<A> c(a);
+        vm::Ref<A> d(c.Get());
 
 	MyAllocator myAlloc;
-	vm::Ref<A> d = VM_NEW<MyAllocator,AImpl>(&myAlloc,1);
+	vm::Ref<A> e = VM_NEW<MyAllocator,AImpl>(&myAlloc,1);
 	
 	return 0;
 }

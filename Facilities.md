@@ -50,6 +50,23 @@ Use Python/Rust's string format method:
 string file_name = "a.jpg";
 auto str = vm::fmt("Error: {} not found.", file_name);   // "Error: a.jpg not found."
 ```
+Fmt also works well with stl containers:
+
+```cpp
+#include <VMUtils/fmt.hpp>
+
+vector<int>                     // `array<int>` or `int []` also works
+  a = { 1, 2, 3 };
+println( "{}", a );             // [1, 2, 3]
+
+map<string, int>                // `unordered_map<string, int>` also works
+  b = {{"a": 1}, {"b": 2}};
+println( "{}", b );             // {a: 1, b: 2}
+
+tuple<int, vector<string>>      // pair<int, vector<string>>
+  c = {1, {"a", "b", "c"}};
+println( "{}", c );             // (1, [a, b, c])
+```
 
 ## Log
 

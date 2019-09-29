@@ -11,8 +11,6 @@
   * [Threadpool](https://github.com/cad420/VMUtils/wiki/Facilities#Threadpool)
   * [Signal-slot](https://github.com/cad420/VMUtils/wiki/Facilities#Signal-slot)
   * [Cmdline](https://github.com/cad420/VMUtils/wiki/Facilities#Cmdline)
-  * [IEverything](https://github.com/cad420/VMUtils/wiki/Facilities#IEverything)
-  * [VMNew](https://github.com/cad420/VMUtils/wiki/Facilities#VMNew)
   * [Ref](https://github.com/cad420/VMUtils/wiki/Facilities#Ref)
   
 ## Contribute

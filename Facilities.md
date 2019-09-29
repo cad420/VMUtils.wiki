@@ -116,10 +116,9 @@ std::cout << t.elapsed().us() << std::endl;    // xx.xxx(us)
 
 ```cpp
 #include <iostream>
-#include <VMUtils/ref.hpp>
-#include <VMUtils/ieverything.hpp>
-#include <VMUtils/vmnew.hpp>
-
+#include <VMUtils/ref.hpp>  // Ref
+#include <VMUtils/ieverything.hpp> // IEverything
+#include <VMUtils/vmnew.hpp> // VM_NEW
 
 struct MyAllocator:vm::IAllocator
 {

@@ -136,7 +136,7 @@ struct MyAllocator:vm::IAllocator
 	}
 };
 
-// Define a interface based IEverything
+// Define an interface based IEverything
 struct A:vm::IEverything
 {
 	virtual void Foo() = 0;
@@ -160,10 +160,10 @@ public:
 int main()
 {
         
-        // Intrusive smart pointer allow you to pass the raw pointer between function calls and construct multi Ref<T> by 
-        // only one raw pointer without 
-        // momery problem. If you want to hold the pointer at any time, just make a Ref<T> to add the reference count.
-        
+        // Intrusive smart pointer allow you to pass the raw pointer directly between function calls and construct 
+        // multi Ref<T> by only one raw pointer without momery problem. At any time, if you want to keep the resource 
+        // referenced by the pointer, just make a Ref<T> to add the reference count.
+        auto p = VM_NEW<AImpl>(1);
 	vm::Ref<A> a = p;
 	vm::Ref<A> b(p);
 	vm::Ref<A> c(a);

@@ -132,7 +132,7 @@ struct MyAllocator:vm::IAllocator
 	void Free(void* ptr) override
 	{
 		std::cout << "My delete\n";
-		delete ptr;
+		delete []ptr;
 	}
 };
 

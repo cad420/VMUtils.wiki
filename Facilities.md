@@ -68,6 +68,8 @@ tuple<int, vector<string>>      // pair<int, vector<string>>
 println( "{}", c );             // (1, [a, b, c])
 ```
 
+You may also use operator `""_fmt` for the same purpose. Fmt style can be controlled using a markup language, see [std::fmt](https://doc.rust-lang.org/std/fmt/) for details.
+
 ```cpp
 TEST( test_fmt, test_fmt_spec_and_proxy )                                                                                                                                                     
 {                                                                                                                                                                                             
@@ -93,8 +95,6 @@ TEST( test_fmt, test_fmt_spec_and_proxy )
     EXPECT_EQ( "{>.6}"_fmt( "qwertyuiop" ), "tyuiop" );                                                                                                                                       
 }                                                                                                                                                                                             
 ```
-
-see [std::fmt](https://doc.rust-lang.org/std/fmt/) for details.
 
 ## Log
 

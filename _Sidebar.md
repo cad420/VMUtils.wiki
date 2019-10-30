@@ -12,6 +12,7 @@
   * [Signal-slot](https://github.com/cad420/VMUtils/wiki/Facilities#Signal-slot)
   * [Cmdline](https://github.com/cad420/VMUtils/wiki/Facilities#Cmdline)
   * [Ref](https://github.com/cad420/VMUtils/wiki/Facilities#Ref)
+  * [Json](https://github.com/cad420/VMUtils/wiki/Facilities#Json)
   
 ## Contribute
 * [Cad420](https://github.com/cad420)

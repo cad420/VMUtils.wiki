@@ -221,4 +221,36 @@ int main()
 }
 ```
 
+## Json
+
+`vm::json` provides the functionality to bind json schema to C++ struct. You may refer to `test_json_binding.cc` for further usage.
+
+```cpp
+#include <VMUtils/json_binding.hpp>
+
+struct A : vm::json::Serializable<A>
+{
+	VM_JSON_FIELD( int, a, 1 );
+	VM_JSON_FIELD( string, b );
+	VM_JSON_FIELD( vector<double>, c, {} );
+};
+
+TEST( test_json_binding, test_json_simple )
+{
+	{
+		std::istringstream is( R"(
+            {
+                "a": 10,
+                "b": "asd",
+                "c": [1.0, 2.0, 3.0]
+            }
+        )" );
+		A a;
+		is >> a;
+		ASSERT_EQ( a.a, 10 );
+		ASSERT_EQ( a.b, "asd" );
+		ASSERT_EQ( a.c, ( vector<double>{ 1., 2., 3. } ) );
+	}
+}
+```
 

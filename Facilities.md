@@ -230,9 +230,9 @@ int main()
 
 struct A : vm::json::Serializable<A>
 {
-  VM_JSON_FIELD( int, a, 1 );
+  VM_JSON_FIELD( int, a ) = 1;
   VM_JSON_FIELD( string, b );
-  VM_JSON_FIELD( vector<double>, c, {} );
+  VM_JSON_FIELD( vector<double>, c ) = {};
 };
 
 TEST( test_json_binding, test_json_simple )

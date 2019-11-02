@@ -112,7 +112,7 @@ void dont_know_throw_or_not() {
 }
 
 void f() {
-  vm::Bomb _([&]{
+  auto _ = vm::make_bomb([&]{
     // some MUST-DO cleanups for f()
   });
   dont_know_throw_or_not();
